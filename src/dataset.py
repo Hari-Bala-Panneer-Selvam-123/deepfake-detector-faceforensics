@@ -3,7 +3,10 @@ from pathlib import Path
 from PIL import Image
 import torch
 from torch.utils.data import Dataset, DataLoader
-from transforms import get_train_transforms, get_val_transforms
+try:
+    from src.transforms import get_train_transforms, get_val_transforms
+except ModuleNotFoundError:
+    from transforms import get_train_transforms, get_val_transforms
 
 
 class DeepfakeDataset(Dataset):
