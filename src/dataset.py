@@ -72,7 +72,7 @@ class DeepfakeDataset(Dataset):
         return image, torch.tensor(label, dtype=torch.float32)
 
 
-def get_dataloaders(data_dir, batch_size=32, num_workers=0):
+def get_dataloaders(data_dir, batch_size=32, num_workers=0, subset=1.0):
     """
     Creates DataLoaders for train, val and test splits.
     
@@ -102,7 +102,13 @@ def get_dataloaders(data_dir, batch_size=32, num_workers=0):
         split     = "test",
         transform = get_val_transforms()   # no augmentation on test
     )
-
+    # Use a random subset of training data if subset < 1.0
+    if subset < 1.0:
+        import random
+        n = int(len(train_dataset) * subset)
+        indices = random.sample(range(len(train_dataset)), n)
+        train_dataset = torch.utils.data.Subset(train_dataset, indices)
+        print(f"  Using {n:,} training samples ({int(subset*100)}% subset)")
     # Create DataLoaders
     train_loader = DataLoader(
         train_dataset,
