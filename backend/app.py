@@ -18,6 +18,8 @@ from src.gradcam import load_model, analyse_image_from_pil
 # ── App setup ──────────────────────────────────────────────
 app = Flask(__name__)
 CORS(app)  # allows React frontend to talk to this API
+# Limit upload size to 10MB
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
 # ── Load model once at startup ─────────────────────────────
 # We load the model when the server starts — not on every request
@@ -114,8 +116,10 @@ def predict():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
-
+        
+@app.errorhandler(413)
+def too_large(e):
+    return jsonify({"error": "File too large. Maximum size is 10MB."}), 413
 # ── Run server ─────────────────────────────────────────────
 if __name__ == "__main__":
     app.run(
