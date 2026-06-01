@@ -27,7 +27,7 @@ app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 print("\nLoading model...")
 MODEL_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "models", "best_model.pth"
+    "models", "best_model_finetuned.pth"
 )
 
 try:
