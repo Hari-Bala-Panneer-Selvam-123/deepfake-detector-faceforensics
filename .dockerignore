@@ -1,0 +1,12 @@
+data/
+notebooks/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+frontend/node_modules/
+models/best_model.pth
+models/last_checkpoint.pth
+models/last_finetuned_checkpoint.pth
+*.egg-info/
+.env

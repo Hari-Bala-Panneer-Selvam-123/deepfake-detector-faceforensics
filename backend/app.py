@@ -122,8 +122,10 @@ def too_large(e):
     return jsonify({"error": "File too large. Maximum size is 10MB."}), 413
 # ── Run server ─────────────────────────────────────────────
 if __name__ == "__main__":
+    import os
+    debug_mode = os.environ.get("FLASK_ENV") != "production"
     app.run(
         host  = "0.0.0.0",
         port  = 5000,
-        debug = True
+        debug = debug_mode
     )
